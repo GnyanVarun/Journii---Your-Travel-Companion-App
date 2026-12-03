@@ -106,17 +106,17 @@ class TripRepository {
 
       if (trip.startDate != null && trip.endDate != null) {
 
-      await HypeNotificationService.scheduleTripNotifications(
-        tripId: notificationId,
-        destination: alertDestination,
-        startDate: trip.startDate!,
-        endDate: trip.endDate!,
-      );
-      print("✅ SUCCESS! Hype engine successfully wired to repository!");
-    } else{
-      print("⚠️ Notification skipped: Trip is missing a destination or dates.");
-    }
-} catch (e) {
+        await HypeNotificationService.scheduleTripNotifications(
+          tripId: notificationId,
+          destination: alertDestination,
+          startDate: trip.startDate!,
+          endDate: trip.endDate!,
+        );
+        print("✅ SUCCESS! Hype engine successfully wired to repository!");
+      } else{
+        print("⚠️ Notification skipped: Trip is missing a destination or dates.");
+      }
+    } catch (e) {
       print("🚨 FATAL ALARM ERROR: $e");
     }
   }
